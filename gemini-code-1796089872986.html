@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carteras Exclusivas Guatemala | Tejidos Artesanales de Lujo</title>
+  <meta name="description" content="Descubre carteras exclusivas hechas a mano con tejidos artesanales guatemaltecos. Línea Premium con envío internacional a Norteamérica y Europa." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .hero-pattern {
+      background-color: #161311;
+      background-image: radial-gradient(circle at 20% 30%, rgba(180, 123, 68, 0.22), transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(124, 45, 18, 0.25), transparent 50%);
+    }
+    .woven-border {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #9a3412 0px,
+        #9a3412 12px,
+        #d97706 12px,
+        #d97706 24px,
+        #0f766e 24px,
+        #0f766e 36px,
+        #be123c 36px,
+        #be123c 48px
+      );
+      height: 5px;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-stone-800 antialiased">
+
+  <!-- Franja superior decorativa textil -->
+  <div class="woven-border w-full"></div>
+
+  <!-- Barra superior de información -->
+  <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <p id="top-banner" class="tracking-wide">
+        ✨ Envío internacional asegurado DHL Express a EE. UU., Canadá y Europa • Piezas únicas certificadas
+      </p>
+      <div class="flex items-center gap-4">
+        <button onclick="toggleCurrency()" id="currency-btn" class="hover:text-amber-400 font-semibold transition">
+          Moneda: USD ($)
+        </button>
+        <span class="text-stone-600">|</span>
+        <button onclick="toggleLang()" id="lang-btn" class="hover:text-amber-400 font-semibold transition">
+          🌐 ES / EN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera / Navegación principal -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-800 text-amber-50 flex items-center justify-center font-serif-luxury text-xl font-bold shadow">
+          CE
+        </div>
+        <div>
+          <span class="font-serif-luxury text-2xl font-bold tracking-tight text-stone-900 block leading-none">
+            Carteras Exclusivas
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-amber-800 font-semibold">
+            Guatemala • Heritage Luxury
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+        <a href="#inicio" class="hover:text-amber-800 transition" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="#historia" class="hover:text-amber-800 transition" data-es="Quiénes Somos" data-en="Our Story">Quiénes Somos</a>
+        <a href="#catalogo" class="hover:text-amber-800 transition" data-es="Colección Premium" data-en="Premium Collection">Colección Premium</a>
+        <a href="#comunidad" class="hover:text-amber-800 transition" data-es="Comunidad" data-en="Community">Comunidad</a>
+        <a href="#blog" class="hover:text-amber-800 transition" data-es="Blog Textil" data-en="Textile Blog">Blog Textil</a>
+        <a href="#ubicacion" class="hover:text-amber-800 transition" data-es="Boutique & Contacto" data-en="Boutique & Contact">Boutique & Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-stone-900 hover:bg-amber-900 text-white text-sm font-medium px-4 py-2.5 rounded-full transition shadow-sm">
+          <span>🛍️</span>
+          <span class="hidden sm:inline" data-es="Bolsa" data-en="Bag">Bolsa</span>
+          <span id="cart-count" class="bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 1: INICIO (HERO) -->
+  <section id="inicio" class="hero-pattern text-white py-20 lg:py-28 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/40 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-widest">
+          <span>Línea Internacional • Edición Limitada</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-bold leading-tight text-amber-50" data-es="Arte textil guatemalteco convertido en marroquinería de lujo" data-en="Guatemalan textile art crafted into luxury handbags">
+          Arte textil guatemalteco convertido en marroquinería de lujo
+        </h1>
+        <p class="text-stone-300 text-lg max-w-2xl leading-relaxed" data-es="Cada cartera combina cuero genuino de grano completo con huipiles y tejidos ancestrales hechos a mano en telar de cintura. Piezas irrepetibles diseñadas para destacar en Nueva York, París, Madrid y Ciudad de Guatemala." data-en="Each handbag blends full-grain genuine leather with ancestral backstrap-loom textiles handcrafted in Guatemala. One-of-a-kind pieces designed to stand out in New York, Paris, Madrid, and Guatemala City.">
+          Cada cartera combina cuero genuino de grano completo con huipiles y tejidos ancestrales hechos a mano en telar de cintura. Piezas irrepetibles diseñadas para destacar en Nueva York, París, Madrid y Ciudad de Guatemala.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#catalogo" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-7 py-3.5 rounded-full transition shadow-lg" data-es="Explorar Colección ($300)" data-en="Explore Collection ($300)">
+            Explorar Colección ($300)
+          </a>
+          <a href="#historia" class="border border-stone-500 hover:border-amber-400 text-stone-200 hover:text-amber-300 font-semibold px-7 py-3.5 rounded-full transition" data-es="Conocer el Proceso Artesanal" data-en="Discover the Craft">
+            Conocer el Proceso Artesanal
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-stone-800 max-w-lg">
+          <div>
+            <p class="text-2xl font-serif-luxury font-bold text-amber-400">100%</p>
+            <p class="text-xs text-stone-400">Tejido a mano en Guatemala</p>
+          </div>
+          <div>
+            <p class="text-2xl font-serif-luxury font-bold text-amber-400">40+ hrs</p>
+            <p class="text-xs text-stone-400">Elaboración por pieza</p>
+          </div>
+          <div>
+            <p class="text-2xl font-serif-luxury font-bold text-amber-400">Certificada</p>
+            <p class="text-xs text-stone-400">Autenticidad numerada</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-2xl bg-stone-900 p-6">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden relative bg-gradient-to-br from-amber-950 via-stone-900 to-teal-950 flex flex-col justify-between p-6">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="Cartera artesanal de lujo con detalles tejidos guatemaltecos" class="absolute inset-0 w-full h-full object-cover opacity-70 mix-blend-luminosity" />
+            <div class="relative z-10 flex justify-between items-start">
+              <span class="bg-stone-950/80 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full border border-amber-500/30">
+                Edición Atitlán N° 014
+              </span>
+              <span class="bg-amber-600
