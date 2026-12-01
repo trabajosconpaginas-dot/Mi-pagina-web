@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Carteras Exclusivas Guatemala | Tejidos Artesanales de Lujo</title>
-  <meta name="description" content="Descubre carteras exclusivas hechas a mano con tejidos artesanales guatemaltecos. Línea Premium con envío internacional a Norteamérica y Europa." />
+  <meta name="description" content="Carteras exclusivas hechas a mano con tejidos artesanales guatemaltecos. Línea Premium de exportación con envío internacional a Norteamérica y Europa." />
+  <meta name="keywords" content="carteras guatemaltecas, tejidos artesanales de lujo, bolsas de cuero y tela típica, moda ética Guatemala, exportacion carteras" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +20,8 @@
     }
     .hero-pattern {
       background-color: #161311;
-      background-image: radial-gradient(circle at 20% 30%, rgba(180, 123, 68, 0.22), transparent 50%),
-                        radial-gradient(circle at 80% 70%, rgba(124, 45, 18, 0.25), transparent 50%);
+      background-image: radial-gradient(circle at 20% 30%, rgba(180, 123, 68, 0.25), transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(124, 45, 18, 0.28), transparent 50%);
     }
     .woven-border {
       background-image: repeating-linear-gradient(
@@ -38,18 +39,22 @@
     }
   </style>
 </head>
-<body class="bg-[#FAF8F5] text-stone-800 antialiased">
+<body class="bg-[#FAF8F5] text-stone-800 antialiased pb-16 md:pb-0">
 
   <!-- Franja superior decorativa textil -->
   <div class="woven-border w-full"></div>
 
-  <!-- Barra superior de información -->
+  <!-- Barra superior de información (Marketing Móvil + Geolocalización + Moneda/Idioma) -->
   <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <p id="top-banner" class="tracking-wide">
-        ✨ Envío internacional asegurado DHL Express a EE. UU., Canadá y Europa • Piezas únicas certificadas
+        ✨ Envío internacional asegurado DHL Express a EE. UU., Canadá y Europa • Piezas únicas certificadas ($300 USD)
       </p>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button onclick="simulateGeoPush()" class="text-amber-400 hover:text-amber-300 font-semibold transition flex items-center gap-1">
+          📍 <span class="hidden sm:inline">Activar Alerta Geolocalizada</span><span class="sm:hidden">Geo-Alerta</span>
+        </button>
+        <span class="text-stone-600">|</span>
         <button onclick="toggleCurrency()" id="currency-btn" class="hover:text-amber-400 font-semibold transition">
           Moneda: USD ($)
         </button>
@@ -61,7 +66,23 @@
     </div>
   </div>
 
-  <!-- Cabecera / Navegación principal -->
+  <!-- Notificación Push Geolocalizada Simulada (Módulo 6 - Marketing Móvil) -->
+  <div id="geo-toast" class="hidden fixed top-24 right-4 z-50 max-w-sm bg-stone-900 text-white border border-amber-500/50 rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">📲</span>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Notificación Push Geolocalizada</p>
+          <p class="text-xs text-stone-200 mt-1 leading-relaxed" id="geo-toast-text">
+            Detectamos tu ubicación cerca de Zona Viva, Guatemala. ¡Visita nuestro Showroom en Plaza Fontabella y recibe 10% en grabado personalizado o envío gratuito!
+          </p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('geo-toast').classList.add('hidden')" class="text-stone-400 hover:text-white text-sm font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- Cabecera / Navegación principal (Módulo 6 & 8: Secciones clave de un sitio web) -->
   <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#inicio" class="flex items-center gap-3">
@@ -78,13 +99,14 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700">
         <a href="#inicio" class="hover:text-amber-800 transition" data-es="Inicio" data-en="Home">Inicio</a>
         <a href="#historia" class="hover:text-amber-800 transition" data-es="Quiénes Somos" data-en="Our Story">Quiénes Somos</a>
-        <a href="#catalogo" class="hover:text-amber-800 transition" data-es="Colección Premium" data-en="Premium Collection">Colección Premium</a>
-        <a href="#comunidad" class="hover:text-amber-800 transition" data-es="Comunidad" data-en="Community">Comunidad</a>
-        <a href="#blog" class="hover:text-amber-800 transition" data-es="Blog Textil" data-en="Textile Blog">Blog Textil</a>
-        <a href="#ubicacion" class="hover:text-amber-800 transition" data-es="Boutique & Contacto" data-en="Boutique & Contact">Boutique & Contacto</a>
+        <a href="#catalogo" class="hover:text-amber-800 transition" data-es="Colección ($300)" data-en="Collection ($300)">Colección ($300)</a>
+        <a href="#clientes" class="hover:text-amber-800 transition" data-es="Clientes & Casos" data-en="Clients & Cases">Clientes & Casos</a>
+        <a href="#comunidad" class="hover:text-amber-800 transition" data-es="Social Media 3C" data-en="Social Media 3C">Social Media 3C</a>
+        <a href="#blog" class="hover:text-amber-800 transition" data-es="Blog & Podcast" data-en="Blog & Podcast">Blog & Podcast</a>
+        <a href="#ubicacion" class="hover:text-amber-800 transition" data-es="Contacto & Geo" data-en="Contact & Geo">Contacto & Geo</a>
       </nav>
 
       <div class="flex items-center gap-3">
@@ -97,25 +119,25 @@
     </div>
   </header>
 
-  <!-- SECCIÓN 1: INICIO (HERO) -->
-  <section id="inicio" class="hero-pattern text-white py-20 lg:py-28 px-4">
+  <!-- SECCIÓN 1: INICIO / HERO -->
+  <section id="inicio" class="hero-pattern text-white py-20 lg:py-24 px-4">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-900/40 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-widest">
-          <span>Línea Internacional • Edición Limitada</span>
+          <span>Línea Premium de Exportación • Norteamérica & Europa</span>
         </div>
         <h1 class="text-4xl sm:text-6xl font-bold leading-tight text-amber-50" data-es="Arte textil guatemalteco convertido en marroquinería de lujo" data-en="Guatemalan textile art crafted into luxury handbags">
           Arte textil guatemalteco convertido en marroquinería de lujo
         </h1>
-        <p class="text-stone-300 text-lg max-w-2xl leading-relaxed" data-es="Cada cartera combina cuero genuino de grano completo con huipiles y tejidos ancestrales hechos a mano en telar de cintura. Piezas irrepetibles diseñadas para destacar en Nueva York, París, Madrid y Ciudad de Guatemala." data-en="Each handbag blends full-grain genuine leather with ancestral backstrap-loom textiles handcrafted in Guatemala. One-of-a-kind pieces designed to stand out in New York, Paris, Madrid, and Guatemala City.">
-          Cada cartera combina cuero genuino de grano completo con huipiles y tejidos ancestrales hechos a mano en telar de cintura. Piezas irrepetibles diseñadas para destacar en Nueva York, París, Madrid y Ciudad de Guatemala.
+        <p class="text-stone-300 text-lg max-w-2xl leading-relaxed" data-es="Cada cartera une cuero genuino de grano completo con tejidos ancestrales hechos a mano en telar de cintura. Piezas irrepetibles creadas para brillar en Nueva York, París, Madrid, Toronto y Ciudad de Guatemala." data-en="Each handbag blends full-grain genuine leather with ancestral backstrap-loom textiles handcrafted in Guatemala. One-of-a-kind pieces designed to stand out in New York, Paris, Madrid, Toronto, and Guatemala City.">
+          Cada cartera une cuero genuino de grano completo con tejidos ancestrales hechos a mano en telar de cintura. Piezas irrepetibles creadas para brillar en Nueva York, París, Madrid, Toronto y Ciudad de Guatemala.
         </p>
         <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#catalogo" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-7 py-3.5 rounded-full transition shadow-lg" data-es="Explorar Colección ($300)" data-en="Explore Collection ($300)">
-            Explorar Colección ($300)
+          <a href="#catalogo" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-7 py-3.5 rounded-full transition shadow-lg" data-es="Explorar Catálogo ($300 USD)" data-en="Explore Catalog ($300 USD)">
+            Explorar Catálogo ($300 USD)
           </a>
-          <a href="#historia" class="border border-stone-500 hover:border-amber-400 text-stone-200 hover:text-amber-300 font-semibold px-7 py-3.5 rounded-full transition" data-es="Conocer el Proceso Artesanal" data-en="Discover the Craft">
-            Conocer el Proceso Artesanal
+          <a href="#historia" class="border border-stone-500 hover:border-amber-400 text-stone-200 hover:text-amber-300 font-semibold px-7 py-3.5 rounded-full transition" data-es="Conocer Nuestro Taller" data-en="Discover Our Atelier">
+            Conocer Nuestro Taller
           </a>
         </div>
         <div class="grid grid-cols-3 gap-6 pt-6 border-t border-stone-800 max-w-lg">
@@ -128,8 +150,8 @@
             <p class="text-xs text-stone-400">Elaboración por pieza</p>
           </div>
           <div>
-            <p class="text-2xl font-serif-luxury font-bold text-amber-400">Certificada</p>
-            <p class="text-xs text-stone-400">Autenticidad numerada</p>
+            <p class="text-2xl font-serif-luxury font-bold text-amber-400">3-5 días</p>
+            <p class="text-xs text-stone-400">Envío global DHL Express</p>
           </div>
         </div>
       </div>
@@ -137,9 +159,701 @@
       <div class="lg:col-span-5">
         <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-2xl bg-stone-900 p-6">
           <div class="aspect-[4/5] rounded-xl overflow-hidden relative bg-gradient-to-br from-amber-950 via-stone-900 to-teal-950 flex flex-col justify-between p-6">
-            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="Cartera artesanal de lujo con detalles tejidos guatemaltecos" class="absolute inset-0 w-full h-full object-cover opacity-70 mix-blend-luminosity" />
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="Cartera artesanal guatemalteca de lujo modelo Atitlán con cuero cognac" class="absolute inset-0 w-full h-full object-cover opacity-75" />
             <div class="relative z-10 flex justify-between items-start">
-              <span class="bg-stone-950/80 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full border border-amber-500/30">
+              <span class="bg-stone-950/85 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full border border-amber-500/30">
                 Edición Atitlán N° 014
               </span>
-              <span class="bg-amber-600
+              <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                $300 USD
+              </span>
+            </div>
+            <div class="relative z-10 bg-stone-950/85 backdrop-blur-md p-4 rounded-xl border border-stone-700">
+              <p class="text-xs text-amber-400 uppercase tracking-wider font-semibold">Comercio Justo • Slow Fashion</p>
+              <p class="font-serif-luxury text-xl text-white font-bold mt-1">Bolso Tote Sololá & Cuero Cognac</p>
+              <p class="text-xs text-stone-300 mt-1">Tejido por maestras artesanas de San Juan La Laguna. Certificado numerado incluido.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: QUIÉNES SOMOS + EQUIPO + MISIÓN Y VISIÓN (Módulo 6 y 8) -->
+  <section id="historia" class="py-20 px-4 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Quiénes Somos • Nuestra Historia</span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-stone-900 leading-tight">
+          De los telares ancestrales de Guatemala a las capitales del mundo
+        </h2>
+        <p class="text-stone-600 leading-relaxed">
+          <strong>Carteras Exclusivas, S.A.</strong> nace en Guatemala con el propósito de fusionar la alta marroquinería en cuero con el arte textil vivo de comunidades indígenas de Sololá, Chichicastenango y Totonicapán. Tras consolidar 425 ventas anuales en el mercado local, lanzamos nuestra <strong>Línea Premium de exportación</strong> para conquistar a amantes de la moda ética en Norteamérica y Europa.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm">
+            <h3 class="text-xl font-bold text-amber-900">Nuestra Misión</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Crear carteras irrepetibles de lujo sostenible que dignifiquen el trabajo artesanal guatemalteco y conecten culturas mediante comercio justo.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-stone-200 shadow-sm">
+            <h3 class="text-xl font-bold text-amber-900">Nuestra Visión</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Ser la marca referente de marroquinería artesanal latinoamericana en Estados Unidos, Canadá y Europa, duplicando nuestro alcance global.</p>
+          </div>
+        </div>
+
+        <!-- Nuestro Equipo (Sección recomendada en Módulo 6) -->
+        <div class="pt-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Nuestro Equipo Artesanal y Directivo</p>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-white p-3 rounded-xl border border-stone-200">
+              <div class="w-10 h-10 mx-auto rounded-full bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-sm">MC</div>
+              <p class="text-xs font-bold text-stone-900 mt-2">María Chavajay</p>
+              <p class="text-[11px] text-stone-500">Maestra Tejedora (Sololá)</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200">
+              <div class="w-10 h-10 mx-auto rounded-full bg-stone-200 text-stone-900 font-bold flex items-center justify-center text-sm">RM</div>
+              <p class="text-xs font-bold text-stone-900 mt-2">Roberto Méndez</p>
+              <p class="text-[11px] text-stone-500">Maestro Marroquinero</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200">
+              <div class="w-10 h-10 mx-auto rounded-full bg-teal-100 text-teal-900 font-bold flex items-center justify-center text-sm">AL</div>
+              <p class="text-xs font-bold text-stone-900 mt-2">Ana Lucía Paz</p>
+              <p class="text-[11px] text-stone-500">Directora de Exportación</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80" alt="Detalle de acabados en cuero y marroquinería artesanal guatemalteca" class="rounded-2xl object-cover h-72 w-full shadow-md" />
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80" alt="Bolso estructurado de colección internacional Línea Premium" class="rounded-2xl object-cover h-72 w-full shadow-md mt-8" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: CATÁLOGO DE PRODUCTOS + MARKETING MIX (4 P) + MEDIOS DE PAGO (Módulo 6 y 8) -->
+  <section id="catalogo" class="py-20 px-4 bg-stone-100 border-y border-stone-200">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Catálogo Oficial • E-Commerce Internacional</span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-stone-900 mt-2">Línea Premium de Exportación</h2>
+        <p class="text-stone-600 mt-3 text-sm">
+          Cada cartera tiene un valor de <strong>$300.00 USD</strong> e incluye certificado de autenticidad, bolsa guardapolvo y envío internacional rastreado.
+        </p>
+      </div>
+
+      <!-- Filtros por estilo (Mejora experiencia de usuario UX) -->
+      <div class="flex flex-wrap justify-center gap-2 mb-10">
+        <button onclick="filterProducts('all')" class="filter-btn bg-stone-900 text-white text-xs font-semibold px-4 py-2 rounded-full transition">Todos los Modelos</button>
+        <button onclick="filterProducts('tote')" class="filter-btn bg-white text-stone-700 border border-stone-300 hover:border-amber-800 text-xs font-semibold px-4 py-2 rounded-full transition">Tote & Satchel</button>
+        <button onclick="filterProducts('evening')" class="filter-btn bg-white text-stone-700 border border-stone-300 hover:border-amber-800 text-xs font-semibold px-4 py-2 rounded-full transition">Crossbody & Gala</button>
+      </div>
+
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+
+      <!-- Pasarelas y Medios de Pago del Módulo 8 -->
+      <div class="mt-14 bg-white rounded-2xl p-6 border border-stone-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-2xl font-bold text-stone-900">Pasarela de Pago Segura & Múltiples Medios</h3>
+            <p class="text-xs text-stone-600">Protección contra fraude mediante <strong>Tokenización Bancaria</strong> (sustitución de número PAN por tokens cifrados) y respaldo internacional.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
+            🔒 Certificado SSL / HTTPS Activo
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs font-bold text-center">
+          <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-stone-800">TPV Virtual (Visa / MC / AMEX)</div>
+          <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900">PayPal Protection</div>
+          <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">QPayPro / VisaNet Link</div>
+          <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200 text-stone-800">Apple Pay & Google Pay</div>
+          <div class="p-2.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-900">Pago en Cuotas / Financiación</div>
+          <div class="p-2.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-900">Tarjetas Regalo / Bonos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: CLIENTES Y CASOS DE ÉXITO (Sección clave de Módulo 6) -->
+  <section id="clientes" class="py-20 px-4 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Clientes & Casos de Éxito</span>
+      <h2 class="text-3xl sm:text-5xl font-bold text-stone-900 mt-1">Respaldo internacional y alianzas</h2>
+      <p class="text-sm text-stone-600 mt-2">
+        Nuestras piezas han sido exhibidas en pasarelas de moda ética y boutiques seleccionadas en Norteamérica y Europa.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+        <span class="text-xs font-bold uppercase text-amber-800">Caso de Éxito • Nueva York</span>
+        <h3 class="text-2xl font-bold text-stone-900 mt-1">Pop-Up SoHo Ethical Fashion</h3>
+        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+          Presentación de 45 piezas edición limitada en Manhattan con agotamiento total en 72 horas, impulsando pedidos recurrentes vía e-commerce en Estados Unidos.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+        <span class="text-xs font-bold uppercase text-amber-800">Caso de Éxito • Madrid & París</span>
+        <h3 class="text-2xl font-bold text-stone-900 mt-1">Colección Cápsula Otoño Europeo</h3>
+        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+          Alianza con estilistas de moda sostenible en España y Francia que integraron los modelos Antigua y Chichicastenango en editoriales de lujo artesanal.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+        <span class="text-xs font-bold uppercase text-amber-800">Impacto Social • Guatemala</span>
+        <h3 class="text-2xl font-bold text-stone-900 mt-1">Red de 35 Maestras Tejedoras</h3>
+        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+          Cada cartera vendida financia directamente talleres familiares en Sololá y Totonicapán, preservando técnicas ancestrales con trazabilidad verificada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: COMUNIDAD Y SOCIAL MEDIA - LAS 3 C (Módulo 7) -->
+  <section id="comunidad" class="py-20 px-4 bg-stone-900 text-stone-100">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Estrategia Social Media • Las 3 C (Web 2.0)</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-1">Comunidad Global #MyGuatemalanPiece</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <a href="#catalogo" class="px-4 py-2 rounded-full bg-amber-600 text-white hover:bg-amber-500 transition">Instagram @carterasexclusivasgt</a>
+          <a href="#catalogo" class="px-4 py-2 rounded-full bg-stone-800 text-stone-200 border border-stone-700 hover:border-amber-500 transition">Pinterest Lookbook</a>
+          <a href="#catalogo" class="px-4 py-2 rounded-full bg-stone-800 text-stone-200 border border-stone-700 hover:border-amber-500 transition">YouTube Atelier</a>
+        </div>
+      </div>
+
+      <!-- Tarjetas de las 3 C integradas visualmente -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-stone-800/80 border border-stone-700 p-6 rounded-2xl">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">1. Contenido de Valor</span>
+          <h3 class="text-2xl font-bold text-white mt-1">Storytelling & Formatos Adaptados</h3>
+          <p class="text-xs text-stone-300 mt-2 leading-relaxed">
+            Reels verticales (1080×1920 px) mostrando el proceso en telar, carruseles editoriales en Instagram (1080×1350 px), pines enlazados a compra en Pinterest y mini-documentales en YouTube.
+          </p>
+        </div>
+        <div class="bg-stone-800/80 border border-stone-700 p-6 rounded-2xl">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">2. Comunidad de Nicho</span>
+          <h3 class="text-2xl font-bold text-white mt-1">Amantes del Lujo Ético</h3>
+          <p class="text-xs text-stone-300 mt-2 leading-relaxed">
+            Reunimos a clientas en EE. UU., Canadá y Europa apasionadas por el slow fashion, impulsando contenido generado por usuarias satisfechas y embajadoras de marca.
+          </p>
+        </div>
+        <div class="bg-stone-800/80 border border-stone-700 p-6 rounded-2xl">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">3. Conversación Activa</span>
+          <h3 class="text-2xl font-bold text-white mt-1">Diálogo Bilingüe y Cercano</h3>
+          <p class="text-xs text-stone-300 mt-2 leading-relaxed">
+            Encuestas interactivas sobre próximos diseños, atención consultiva rápida (inglés/español) y seguimiento personalizado a fans, clientes satisfechos e incidentes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Testimonios de clientes satisfechos -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-stone-950/70 p-6 rounded-2xl border border-stone-800 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-400">Nueva York, EE. UU.</span>
+            <span class="text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-stone-300 text-xs italic leading-relaxed">
+            "Compré el modelo Atitlán en línea y llegó en 4 días por DHL. El trabajo del tejido y el aroma del cuero son espectaculares; en Manhattan todos me preguntan de dónde es."
+          </p>
+          <p class="text-xs font-bold text-white">— Claire M., Arquitecta</p>
+        </div>
+
+        <div class="bg-stone-950/70 p-6 rounded-2xl border border-stone-800 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-400">Madrid, España</span>
+            <span class="text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-stone-300 text-xs italic leading-relaxed">
+            "Valoro muchísimo saber exactamente qué comunidad tejió mi bolso y contar con su certificado numerado. Es moda ética con acabado de alta marroquinería."
+          </p>
+          <p class="text-xs font-bold text-white">— Sofía R., Consultora de Moda</p>
+        </div>
+
+        <div class="bg-stone-950/70 p-6 rounded-2xl border border-stone-800 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-400">Toronto, Canadá</span>
+            <span class="text-amber-400">★★★★★</span>
+          </div>
+          <p class="text-stone-300 text-xs italic leading-relaxed">
+            "La atención por Instagram y WhatsApp fue súper cálida antes de comprar. Pagué con PayPal sin ningún problema y el empaque de regalo es precioso."
+          </p>
+          <p class="text-xs font-bold text-white">— Elena V., Diseñadora Interior</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: BLOG TEXTIL & PODCAST (Módulo 6, 7 y 8: Contenidos y SEO On Page) -->
+  <section id="blog" class="py-20 px-4 bg-amber-950 text-amber-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Blog Cultural, Video & Podcast • SEO Orgánico</span>
+          <h2 class="text-3xl sm:text-5xl font-bold mt-2">Historias detrás de cada hilo</h2>
+          <p class="text-amber-200/80 mt-2 text-sm">
+            Contenido educativo cronológico diseñado para posicionar búsquedas sobre arte textil guatemalteco y moda sostenible.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mini Reproductor de Podcast Artesanal (Formato multimedia visto en Módulo 7) -->
+      <div class="mb-10 bg-stone-900/95 border border-amber-600/40 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xl font-bold shrink-0">
+            🎙️
+          </div>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Podcast Oficial • Episodio 04</span>
+            <h3 class="text-xl font-bold text-white">"Voces del Telar: El viaje de un huipil hasta París y Nueva York"</h3>
+            <p class="text-xs text-stone-400">Entrevista con maestras artesanas de San Juan La Laguna • Duración: 14:20 min</p>
+          </div>
+        </div>
+        <button onclick="togglePodcast(this)" class="px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition shrink-0">
+          ▶ Escuchar Episodio
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <article class="bg-stone-900/90 border border-amber-800/40 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Herencia Cultural • 24 Nov 2026</span>
+            <h3 class="text-2xl font-bold text-white mt-2">El significado de los brocados de San Juan La Laguna</h3>
+            <p class="text-stone-300 text-sm mt-3 leading-relaxed">
+              Conoce cómo los tintes naturales extraídos de plantas locales y la técnica del telar de cintura dan vida a patrones únicos en nuestra colección.
+            </p>
+          </div>
+          <button onclick="openArticle('El significado de los brocados de San Juan La Laguna', 'Cada figura geométrica tejida en telar de cintura narra elementos de la naturaleza y la cosmovisión maya. Nuestras maestras artesanas utilizan algodón hilado y tintes naturales de corteza de árbol, añil y pericón, logrando colores firmes y llenos de historia que luego integramos en cuero de grano completo.')" class="mt-6 text-left text-amber-400 hover:text-amber-300 text-sm font-semibold">
+            Leer artículo completo →
+          </button>
+        </article>
+
+        <article class="bg-stone-900/90 border border-amber-800/40 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Guía de Cuidado • 15 Nov 2026</span>
+            <h3 class="text-2xl font-bold text-white mt-2">Cómo conservar tu cartera de tejido artesanal y cuero</h3>
+            <p class="text-stone-300 text-sm mt-3 leading-relaxed">
+              Recomendaciones prácticas para proteger las fibras naturales y mantener la suavidad del cuero genuino durante décadas.
+            </p>
+          </div>
+          <button onclick="openArticle('Cómo conservar tu cartera de tejido artesanal y cuero', 'Guarda tu cartera dentro de su bolsa guardapolvo de algodón incluida en tu compra, evita la exposición prolongada al sol directo y limpia el cuero únicamente con un paño seco de microfibra. Nuestros textiles cuentan con un tratamiento repelente ligero que protege las fibras sin alterar su textura natural.')" class="mt-6 text-left text-amber-400 hover:text-amber-300 text-sm font-semibold">
+            Leer artículo completo →
+          </button>
+        </article>
+
+        <article class="bg-stone-900/90 border border-amber-800/40 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Moda Ética • 02 Nov 2026</span>
+            <h3 class="text-2xl font-bold text-white mt-2">Por qué el lujo sostenible conquista Europa y Norteamérica</h3>
+            <p class="text-stone-300 text-sm mt-3 leading-relaxed">
+              El consumidor moderno busca autenticidad, trazabilidad y piezas con identidad propia frente a la producción masiva.
+            </p>
+          </div>
+          <button onclick="openArticle('Por qué el lujo sostenible conquista Europa y Norteamérica', 'Las nuevas generaciones de compradores en Nueva York, Toronto, Londres y Madrid priorizan marcas con impacto social verificable. En Carteras Exclusivas, S.A. cada pieza incluye una tarjeta firmada con el nombre de la artesana y el tiempo de elaboración, conectando directamente a quien crea con quien porta la pieza.')" class="mt-6 text-left text-amber-400 hover:text-amber-300 text-sm font-semibold">
+            Leer artículo completo →
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7: GEOLOCALIZACIÓN + LEAD MAGNET (EMAIL MARKETING) + CONTACTO -->
+  <section id="ubicacion" class="py-20 px-4 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <!-- Geolocalización Showroom Guatemala -->
+      <div class="lg:col-span-6 bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Geolocalización • Showroom & Taller Central</span>
+        <h2 class="text-3xl font-bold text-stone-900">Visítanos en Ciudad de Guatemala</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Además de nuestros envíos internacionales directos a Norteamérica y Europa, atendemos con cita previa y retiro en tienda en nuestro showroom ubicado en Zona Viva, Zona 10.
+        </p>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2 text-sm">
+          <p><strong>📍 Dirección:</strong> 4a Avenida 12-59, Zona 10, Plaza Fontabella, Local 14, Ciudad de Guatemala.</p>
+          <p><strong>🕒 Horario:</strong> Lunes a Sábado de 10:00 a 19:00 hrs.</p>
+          <p><strong>📞 WhatsApp Internacional:</strong> +502 2360-8840</p>
+          <p><strong>✉️ Correo:</strong> concierge@carterasexclusivas.com.gt</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="https://waze.com/ul?ll=14.5995,-90.5155&navigate=yes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2.5 rounded-full transition">
+            🚗 Cómo llegar con Waze
+          </a>
+          <a href="https://maps.google.com/?q=14.5995,-90.5155" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-full transition">
+            🗺️ Ver en Google Maps
+          </a>
+          <button onclick="simulateGeoPush()" class="inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold px-4 py-2.5 rounded-full transition">
+            📲 Probar Push Geolocalizado
+          </button>
+        </div>
+
+        <!-- Captación de Base de Datos / Newsletter (Módulo 8 y 9: Email Marketing & RACE - Act/Engage) -->
+        <div class="pt-4 border-t border-stone-200">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Club VIP • Acceso Anticipado a Colecciones</p>
+          <p class="text-xs text-stone-600 mt-1">Suscríbete y descarga nuestro catálogo digital de temporada + guía de simbolismo textil.</p>
+          <form onsubmit="submitNewsletter(event)" class="flex gap-2 mt-3">
+            <input type="email" required placeholder="Tu correo electrónico..." class="flex-1 px-3.5 py-2 rounded-full border border-stone-300 text-xs focus:outline-none focus:border-amber-700" />
+            <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-5 py-2 rounded-full transition">
+              Unirme
+            </button>
+          </form>
+          <p id="newsletter-msg" class="hidden text-xs text-emerald-700 font-semibold mt-2">
+            ✓ ¡Bienvenido al Club VIP! Revisa tu correo para descargar el catálogo exclusivo.
+          </p>
+        </div>
+      </div>
+
+      <!-- Formulario de Contacto / Atención Personalizada -->
+      <div class="lg:col-span-6 bg-white p-8 rounded-2xl border border-stone-200 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Contacto Directo • Conversión & Cotizaciones</span>
+        <h2 class="text-3xl font-bold text-stone-900 mt-1">Solicita asesoría o cotización de envío</h2>
+        <p class="text-xs text-stone-600 mt-1">Atención personalizada para compras individuales ($300 USD) o pedidos boutique internacionales.</p>
+        <form onsubmit="submitContact(event)" class="space-y-4 mt-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Nombre completo</label>
+              <input type="text" required placeholder="Ej. Sofía Hernández" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-amber-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Correo electrónico</label>
+              <input type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-amber-700" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">País / Región de destino</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-amber-700">
+              <option>Estados Unidos / Canadá (Norteamérica)</option>
+              <option>España / Francia / Reino Unido (Europa)</option>
+              <option>Guatemala (Entrega local / Retiro en Showroom Zona 10)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Mensaje o modelo de interés</label>
+            <textarea rows="3" required placeholder="Cuéntanos qué diseño te interesa o si deseas personalizar tu pedido..." class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-amber-700"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-stone-900 hover:bg-amber-800 text-white font-semibold py-3 rounded-full transition text-sm">
+            Enviar consulta a Concierge
+          </button>
+          <p id="contact-feedback" class="hidden text-xs text-emerald-700 font-semibold text-center pt-1">
+            ✓ ¡Gracias! Nuestro equipo internacional te responderá en menos de 2 horas.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA (Módulo 6 y 8: Mapa de sitio, contacto y respaldo) -->
+  <footer class="bg-stone-950 text-stone-400 text-xs py-12 px-4 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+      <div class="space-y-2">
+        <p class="font-serif-luxury text-xl text-white font-bold">Carteras Exclusivas, S.A.</p>
+        <p>Marroquinería artesanal guatemalteca de exportación. Comercio justo y diseño de autor.</p>
+        <p class="text-amber-500 font-semibold pt-1">🔒 Sitio seguro HTTPS • Dominio .com.gt</p>
+      </div>
+      <div>
+        <p class="text-white font-bold uppercase tracking-wider mb-2">Mapa del Sitio</p>
+        <ul class="space-y-1.5">
+          <li><a href="#inicio" class="hover:text-white">Inicio</a></li>
+          <li><a href="#historia" class="hover:text-white">Quiénes Somos & Equipo</a></li>
+          <li><a href="#catalogo" class="hover:text-white">Catálogo Línea Premium</a></li>
+          <li><a href="#clientes" class="hover:text-white">Clientes & Casos de Éxito</a></li>
+          <li><a href="#blog" class="hover:text-white">Blog Textil & Podcast</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-bold uppercase tracking-wider mb-2">Envíos y Garantías</p>
+        <ul class="space-y-1.5">
+          <li>Envío asegurado DHL Express (3-5 días)</li>
+          <li>Certificado de autenticidad artesanal</li>
+          <li>Política de cambios y devoluciones (30 días)</li>
+          <li>Pagos cifrados con Tokenización</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-bold uppercase tracking-wider mb-2">Proyecto Final • Marketing Digital</p>
+        <p>Universidad Da Vinci de Guatemala</p>
+        <p class="mt-1">Catedrático: Lic. Juan Pablo Romero</p>
+        <p class="mt-1 text-stone-500">Diseño Web Responsive • SEO • Social Media 3C • E-Commerce</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA FLOTANTE DE MARKETING MÓVIL (Solo visible en smartphones - Módulo 6) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-stone-900 border-t border-stone-700 px-4 py-2.5 flex items-center justify-around text-white text-xs font-semibold">
+    <a href="#catalogo" class="flex flex-col items-center gap-0.5 text-amber-400">
+      <span>👜</span>
+      <span>Catálogo</span>
+    </a>
+    <a href="https://waze.com/ul?ll=14.5995,-90.5155&navigate=yes" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-0.5">
+      <span>📍</span>
+      <span>Waze</span>
+    </a>
+    <button onclick="openCart()" class="flex flex-col items-center gap-0.5">
+      <span>🛍️</span>
+      <span>Bolsa</span>
+    </button>
+    <a href="#ubicacion" class="flex flex-col items-center gap-0.5">
+      <span>💬</span>
+      <span>Contacto</span>
+    </a>
+  </div>
+
+  <!-- MODAL CARRITO Y PASARELA DE PAGO -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+          <h3 class="text-2xl font-bold text-stone-900">Tu Bolsa de Compra</h3>
+          <button onclick="closeCart()" class="text-stone-500 hover:text-stone-900 text-xl font-bold">✕</button>
+        </div>
+        <div id="cart-items" class="divide-y divide-stone-200 my-4">
+          <p class="text-sm text-stone-500 py-8 text-center">Aún no has agregado carteras a tu bolsa.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200 pt-4 space-y-4">
+        <div class="flex justify-between items-center text-base font-bold text-stone-900">
+          <span>Total estimado:</span>
+          <span id="cart-total">$0.00 USD</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">Selecciona tu método de pago:</label>
+          <select id="payment-method" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 text-xs font-medium">
+            <option>Tarjeta de Crédito / Débito Internacional (TPV Tokenizado)</option>
+            <option>PayPal (Protección Internacional al Comprador)</option>
+            <option>QPayPro / VisaNet Link (Guatemala y Centroamérica)</option>
+            <option>Apple Pay / Google Pay (Pago Móvil Rápido)</option>
+            <option>Financiación en Cuotas sin Intereses</option>
+          </select>
+        </div>
+
+        <button onclick="checkout()" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-3.5 rounded-full transition text-sm shadow">
+          Finalizar Compra Segura
+        </button>
+        <p id="checkout-msg" class="hidden text-xs text-emerald-700 font-semibold text-center bg-emerald-50 p-2.5 rounded-lg">
+          ✓ ¡Pedido confirmado con éxito! Recibirás tu guía DHL Express y certificado digital en tu correo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ARTÍCULO BLOG -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-start gap-4">
+        <h3 id="article-title" class="text-2xl font-bold text-stone-900"></h3>
+        <button onclick="closeArticle()" class="text-stone-500 hover:text-stone-900 font-bold">✕</button>
+      </div>
+      <p id="article-body" class="text-sm text-stone-600 leading-relaxed"></p>
+      <div class="pt-2 text-right">
+        <button onclick="closeArticle()" class="px-5 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold">Cerrar lectura</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        category: "tote",
+        name: "Bolso Tote Atitlán",
+        origin: "Tejido de San Juan La Laguna, Sololá",
+        priceUSD: 300,
+        stock: "2 piezas disponibles",
+        img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        category: "evening",
+        name: "Crossbody Antigua Colonial",
+        origin: "Brocado ceremonial & cuero café oscuro",
+        priceUSD: 300,
+        stock: "3 piezas disponibles",
+        img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        category: "tote",
+        name: "Satchel Chichicastenango",
+        origin: "Telar de cintura multicolor & herrajes bronce",
+        priceUSD: 300,
+        stock: "1 pieza única",
+        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        category: "evening",
+        name: "Clutch de Gala Ixchel",
+        origin: "Hilo de seda natural & cierre magnético",
+        priceUSD: 300,
+        stock: "4 piezas disponibles",
+        img: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let cart = [];
+    let currency = "USD";
+    const rateGTQ = 7.75;
+    let lang = "es";
+    let currentFilter = "all";
+
+    function formatPrice(usd) {
+      if (currency === "USD") return `$${usd.toFixed(2)} USD`;
+      return `Q${(usd * rateGTQ).toFixed(2)} GTQ`;
+    }
+
+    function filterProducts(cat) {
+      currentFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("bg-stone-900", "text-white");
+        btn.classList.add("bg-white", "text-stone-700", "border", "border-stone-300");
+      });
+      event.target.classList.remove("bg-white", "text-stone-700", "border", "border-stone-300");
+      event.target.classList.add("bg-stone-900", "text-white");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const filtered = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-square overflow-hidden bg-stone-200 relative">
+              <img src="${p.img}" alt="${p.name} - cartera artesanal guatemalteca de lujo" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 bg-stone-900/85 text-amber-300 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                ${p.stock}
+              </span>
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] font-semibold text-amber-800 uppercase tracking-wider">${p.origin}</p>
+              <h3 class="text-2xl font-bold text-stone-900 mt-1">${p.name}</h3>
+              <p class="text-lg font-bold text-stone-800 mt-2">${formatPrice(p.priceUSD)}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="addToCart(${p.id})" class="w-full bg-stone-900 hover:bg-amber-800 text-white text-xs font-bold py-3 rounded-full transition">
+              + Agregar a la Bolsa
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      const itemsContainer = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p class="text-sm text-stone-500 py-8 text-center">Aún no has agregado carteras a tu bolsa.</p>`;
+      } else {
+        itemsContainer.innerHTML = cart.map(item => `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-sm text-stone-900">${item.name}</p>
+              <p class="text-xs text-stone-500">Cantidad: ${item.qty} × ${formatPrice(item.priceUSD)}</p>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="text-xs text-rose-700 hover:underline font-semibold">Quitar</button>
+          </div>
+        `).join("");
+      }
+
+      const totalUSD = cart.reduce((acc, item) => acc + item.priceUSD * item.qty, 0);
+      document.getElementById("cart-total").textContent = formatPrice(totalUSD);
+    }
+
+    function toggleCurrency() {
+      currency = currency === "USD" ? "GTQ" : "USD";
+      document.getElementById("currency-btn").textContent = currency === "USD" ? "Moneda: USD ($)" : "Moneda: GTQ (Q)";
+      renderProducts();
+      updateCartUI();
+    }
+
+    function toggleLang() {
+      lang = lang === "es" ? "en" : "es";
+      document.querySelectorAll("[data-es]").forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    function simulateGeoPush() {
+      const toast = document.getElementById("geo-toast");
+      toast.classList.remove("hidden");
+    }
+
+    let playingPodcast = false;
+    function togglePodcast(btn) {
+      playingPodcast = !playingPodcast;
+      btn.textContent = playingPodcast ? "⏸ Pausar Episodio (01:12 / 14:20)" : "▶ Escuchar Episodio";
+    }
+
+    function openCart() {
+      document.getElementById("cart-modal").classList.remove("hidden");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-modal").classList.add("hidden");
+      document.getElementById("checkout-msg").classList.add("hidden");
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      document.getElementById("checkout-msg").classList.remove("hidden");
+      cart = [];
+      updateCartUI();
+    }
+
+    function openArticle(title, body) {
+      document.getElementById("article-title").textContent = title;
+      document.getElementById("article-body").textContent = body;
+      const modal = document.getElementById("article-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeArticle() {
+      const modal = document.getElementById("article-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      document.getElementById("contact-feedback").classList.remove("hidden");
+      e.target.reset();
+    }
+
+    function submitNewsletter(e) {
+      e.preventDefault();
+      document.getElementById("newsletter-msg").classList.remove("hidden");
+      e.target.reset();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
